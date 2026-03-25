@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Clock</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/fontawesome.min.css"
-        integrity="sha512-M5Kq4YVQrjg5c2wsZSn27Dkfm/2ALfxmun0vUE3mPiJyK53hQBHYCVAtvMYEC7ZXmYLg8DVG4tF8gD27WmDbsg=="
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
@@ -35,16 +35,34 @@
                 <h2>Alarms</h2>
                 <button class="btn btn-add-alarm" style="border-radius: 50%; width: 40px; height: 40px; padding: 0;">&plus;</button>
             </div>
-            <div class="content">
-                <div class="card">
-                    <div id="alarmInfo">
-                        <h1 id="alarmTime" style="margin:0;">04:30 <small style="font-size: 15px;">AM</small></h1>
-                        <p id="duration" style="margin:0; font-size: 12px;">Ring once</p>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox">
-                        <span class="slider"></span>
-                    </label>
+            <div class="content" id="alarms-list"></div>
+        </div>
+
+        <div id="alarm-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Set Alarm</h2>
+                <div id="alarm-input">
+                    <select id="alarm-hour"></select>:
+                    <select id="alarm-minute"></select>
+                    <select id="alarm-ampm">
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-cancel" id="alarm-cancel">Cancel</button>
+                    <button class="btn btn-save" id="alarm-save">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="alarm-ringing" class="modal hidden">
+            <div class="modal-content ringing-content">
+                <h2>Alarm!</h2>
+                <p id="ringing-time"></p>
+                <div class="alarm-ring-buttons">
+                    <button class="btn btn-snooze" id="alarm-snooze">Snooze (5 min)</button>
+                    <button class="btn btn-dismiss" id="alarm-dismiss">Dismiss</button>
                 </div>
             </div>
         </div>
@@ -82,14 +100,72 @@
             </ul>
         </div>
 
+        <div class="mode weather hidden">
+            <div id="weather-fullscreen">
+                <button class="btn-close-fullscreen"><i class="fas fa-times"></i></button>
+                <div id="weather-container" class="weather-info">
+                    <p id="weather-location">Loading location...</p>
+                    <div id="weather-main-display">
+                        <i id="weather-icon" class="fas fa-cloud"></i>
+                        <div id="weather-details">
+                            <p id="weather-temp">--°C</p>
+                            <p id="weather-desc">--</p>
+                        </div>
+                    </div>
+                    <div id="weather-extra">
+                        <div class="extra-item">
+                            <i class="fas fa-tint"></i>
+                            <span id="weather-humidity">--%</span>
+                            <p>Humidity</p>
+                        </div>
+                        <div class="extra-item">
+                            <i class="fas fa-wind"></i>
+                            <span id="weather-wind">-- km/h</span>
+                            <p>Wind</p>
+                        </div>
+                        <div class="extra-item">
+                            <i class="fas fa-thermometer-half"></i>
+                            <span id="weather-feels">--°C</span>
+                            <p>Feels like</p>
+                        </div>
+                    </div>
+                    <div id="weather-forecast">
+                        <h3>7-Day Forecast</h3>
+                        <div id="forecast-list">
+                            <!-- Forecast items will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mode google-map hidden">
+            <div id="map-container">
+                <div class="search-overlay">
+                    <input type="text" id="map-search" placeholder="Search location...">
+                    <button id="map-clear-btn" class="hidden"><i class="fas fa-times-circle"></i></button>
+                    <button id="map-search-btn">
+                        <i class="fas fa-search search-icon"></i>
+                        <i class="fas fa-spinner fa-spin loading-icon hidden"></i>
+                    </button>
+                </div>
+                <div id="map"></div>
+                <button class="btn-locate-me"><i class="fas fa-location-crosshairs"></i></button>
+                <button class="btn-close-map"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
         <div class="controls">
             <button class="btn active" data-mode="world-clock">World Clock</button>
             <button class="btn" data-mode="alarm-clock">Alarm Clock</button>
             <button class="btn" data-mode="timer">Timer</button>
             <button class="btn" data-mode="stopwatch">Stopwatch</button>
+            <button class="btn" data-mode="weather">Weather</button>
+            <button class="btn" data-mode="google-map">Google Map</button>
         </div>
     </div>
+    <!-- Load Google Maps API (API Key will be added in JS or here) -->
     <script src="app.js"></script>
 </body>
 
-</html>
+                </html>
